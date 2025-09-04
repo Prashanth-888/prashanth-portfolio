@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ring: 0 0% 100%;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+.glass {
+  @apply bg-white/5 border border-white/10 backdrop-blur-lg;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #22c55e, #60a5fa, #f472b6, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 300% 100%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Simple typewriter caret */
+.type-caret::after {
+  content: '|';
+  margin-left: 4px;
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to { visibility: hidden; }
+}
